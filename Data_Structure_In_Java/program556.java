@@ -1,0 +1,29 @@
+package Test_Datastructure;
+
+class program556 
+{
+    public static void main(String a[])
+    {
+        node obj1 = new node();
+        node obj2 = new node();
+        node obj3 = new node();
+
+        obj1.data = 11;
+        obj2.data = 21;
+        obj3.data = 41;
+
+        obj1.next = obj2;
+        obj2.next = obj3;
+        obj3.next = null;
+
+        System.out.println(obj1.data);
+        System.out.println(obj2.data);
+        System.out.println(obj3.data);
+    }    
+}
+
+class node 
+{
+    public int data;
+    public node next;
+}

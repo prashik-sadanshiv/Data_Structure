@@ -1,0 +1,111 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+#pragma pack(1)
+typedef struct node
+{
+    int data;
+    struct node *next;
+    struct node *prev;      // $
+}NODE, *PNODE, **PPNODE;        // INLINE 
+
+// typedef struct node NODE;
+// typedef struct node * PNODE;
+// typedef struct nodd ** PPNODE;
+
+void InsertFirst(PPNODE first, int iNo)
+{
+    PNODE newn = NULL;
+
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn -> data = iNo;
+    newn -> next = NULL;
+    newn -> prev = NULL;
+
+    if(*first == NULL)  // LL is empty
+    {
+        *first = newn;
+    }
+    else
+    // else if((*first) -> next == NULL)       // LL contain at least one node
+    {
+        newn -> next = *first; 
+        (*first) -> prev = newn;            // $ ($ mean this is new line related to the dubally Linked list)
+        *first = newn;
+    }
+}
+
+void InsertLast(PPNODE first, int iNo)
+{
+    PNODE newn = NULL;
+
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn -> data = iNo;
+    newn -> next = NULL;
+    newn -> prev = NULL;
+
+    if(*first == NULL)  // LL is empty
+    {
+        *first = newn;
+    }
+}
+
+void DeleteFirst(PPNODE first)
+{
+
+}
+
+void DeleteLast(PPNODE first)
+{
+
+}
+
+void Display(PNODE first)
+{
+    printf("Element of the linked list are: \n");
+
+    while(first != NULL)
+    {
+        printf("%d\t", first->data);
+        first = first -> next;
+    }
+    printf("\n");
+}
+
+int Count(PNODE first)
+{
+    // while(first != NULL)
+    // {
+
+    // }
+    return 0;
+}
+
+void InsertAtPos(PPNODE first, int iNo, int iPos)
+{
+
+}
+
+void DeleteAtPos(PPNODE first, int iPos)
+{
+
+}
+
+
+int main()
+{
+    PNODE head = NULL;
+    int iRet = 0;
+    InsertFirst(&head, 51);
+    InsertFirst(&head, 21);
+    InsertFirst(&head, 11);
+
+    Display(head);
+
+    iRet = Count(head);
+    printf("Node count is: %d\n", iRet);
+
+    return EXIT_SUCCESS;
+}

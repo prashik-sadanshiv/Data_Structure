@@ -1,0 +1,60 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+
+#pragma pack(1)
+typedef struct node             // user defin data type (struct node)
+{
+    int data;
+    struct node *next;
+}NODE , *PNODE, **PPNODE;       // INLINE typedef
+
+
+void InsertFirst(PPNODE first, int iNo)
+{
+    // logic
+}
+
+void InsertLast(PPNODE first, int iNo)
+{
+    // logic
+}
+
+void Display(PNODE first)
+{
+    // logic
+}
+
+int Count(PNODE first)
+{
+    //logic
+    return 0;
+}
+
+int main()
+{  
+    // creat object of struct
+    PNODE head = NULL;              // PNODE due to Inline typedef
+    int iRet = 0;
+
+    InsertFirst(&head, 51);         // call by address due to making change into link list
+    InsertFirst(&head, 21);
+    InsertFirst(&head, 11);
+
+    Display(head);                       // call by value, because we are not chenging anything using display function
+
+    iRet = Count(head);               // call by value, because we are not chenging anything using count function
+    printf("%d\n", iRet);
+
+    InsertLast(&head, 101);         // // call by address due to making change into link list 
+    InsertLast(&head, 111);         // call by address due to making change into link list
+    InsertLast(&head, 121);         // call by address due to making change into link list
+
+    iRet = Count(head);               // call by value, because we are not chenging anything using count function
+    printf("%d\n", iRet);
+
+    // free the memory
+    free(head);
+
+    return EXIT_SUCCESS;
+}
