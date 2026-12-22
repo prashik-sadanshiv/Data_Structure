@@ -1,5 +1,3 @@
-package Test_Datastructure;
-
 class node
 {
     public int data;

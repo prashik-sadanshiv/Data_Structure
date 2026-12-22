@@ -1,5 +1,3 @@
-package Test_Datastructure;
-
 class program550
 {
     public static void main(String A[])
