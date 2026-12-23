@@ -139,7 +139,8 @@ class SinglyCL:
                 temp = temp.next
 
             temp.next = temp.next.next
-            
+
+            self.iCount -= 1
 
 
 class Program579:
@@ -153,7 +154,6 @@ class Program579:
         obj.InsertFirst(11)
 
         obj.Display()
-
         iRet = obj.Count()
         print("Number of Node's are: ", iRet)
 
@@ -162,16 +162,21 @@ class Program579:
         obj.InsertLast(121)
 
         obj.Display()
-
         iRet = obj.Count()
         print("Number of Node's are: ", iRet)
 
 
         obj.InsertAtPos(105, 5)
         obj.Display()
-
         iRet = obj.Count()
         print("Number of Node's are: ", iRet)
+
+        
+        obj.DeleteAtPos(5)
+        obj.Display()
+        iRet = obj.Count()
+        print("Number of Node's are: ", iRet)
+
 
         obj.DeleteFirst()
         obj.Display()
@@ -183,6 +188,6 @@ class Program579:
         iRet = obj.Count()
         print("Number of Node's are: ", iRet)
 
-
+        
 if __name__ == "__main__":
     Program579.main()
